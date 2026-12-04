@@ -48,6 +48,20 @@
     description = "user";
     extraGroups = [ "wheel" "networkmanager" "video" "audio" ];
     packages = [ ];
+    openssh.authorizedKeys.keys = [
+      "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQC3tbYVvSKr0gnfBjOuI0mMtmTQ36uXtG8q9VtESO4BPivBIG1h/P8vBwmhf8VgsH4D2IzM6FcjlHFhLXaAin6cg2AqhZnTZICUGJRL5JcT6D/a4BYhQ/R5pNd4i/znPVXo5pTkO5S5ThewluO5eLNnSASStyBQzoyBeiA4kztzMAfLjX1s2vBAGZl4S1DUWA9xg09/502UZMYTp6u6aWVwcuAkbDl8QneURulNLNc3HujcMFN18RxjBP1cJ9YwwAXOOFrr/EftFqSKIj2iKcmZjs4jwIDIrZMdRtR7Sn0lJ4nISZlD/aCVdfUibBXqljjFFRA5DvgmsGSNF1hlshoQKDfjnfEH+tOwJ5bGwyBLJMQUHI8UiDGPEqOnw0kow69lgdcaIAFJS7fa4AYa+HoKUvRRojyZNq7SeeOhSkSa2fV1uQiHd1qfFtyKIWTHqjjNe9Nf0oqV61VLrloLNWRlpD7ppwv4ZltnlkbJbhWApZ5ZB5XYzqjL6ipCAtIfyFs= mac"
+    ];
+  };
+
+  # SSH (key-only)
+  services.openssh = {
+    enable = true;
+    openFirewall = true;
+    settings = {
+      PasswordAuthentication = false;
+      KbdInteractiveAuthentication = false;
+      PermitRootLogin = "no";
+    };
   };
 
   # Base packages
