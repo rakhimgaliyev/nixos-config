@@ -191,25 +191,17 @@
   };
   programs.gamemode.enable = true;
 
-  # Nvidia (hybrid Intel iGPU + Nvidia dGPU)
+  # Nvidia (desktop: monitor is plugged into the RTX 4070, not the motherboard)
   services.xserver.videoDrivers = [ "nvidia" ];
   hardware.graphics.enable = true;
   hardware.graphics.enable32Bit = true;
   hardware.nvidia = {
     modesetting.enable = true;
     powerManagement.enable = true;
-    powerManagement.finegrained = true;
+    powerManagement.finegrained = false;
     nvidiaSettings = true;
     open = false;
     package = config.boot.kernelPackages.nvidiaPackages.latest;
-
-    prime = {
-      offload.enable = true;
-      offload.enableOffloadCmd = true;
-
-      intelBusId = "PCI:0:2:0";
-      nvidiaBusId = "PCI:1:0:0";
-    };
   };
 
   # Btrfs maintenance
