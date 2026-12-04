@@ -24,7 +24,13 @@
           {
             nixpkgs.overlays = [
               (_: prev: {
-                wallpaper-runner = wallpaper-runner.packages.${system}.default;
+                # wallpaper-runner's build.zig targets Zig 0.15; nixpkgs' default zig
+                # is newer and dropped Compile.linkLibC(). Pin 0.15 until it is ported.
+                wallpaper-runner = wallpaper-runner.packages.${system}.default.overrideAttrs (old: {
+                  nativeBuildInputs =
+                    builtins.filter (p: (p.pname or "") != "zig") old.nativeBuildInputs
+                    ++ [ prev.zig_0_15 ];
+                });
               })
             ];
           }

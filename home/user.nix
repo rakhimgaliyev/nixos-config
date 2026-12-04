@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ config, pkgs, ... }:
 
 {
   home.username = "user";
@@ -53,6 +53,7 @@
   };
 
   home.pointerCursor = {
+    enable = true;
     name = "Bibata-Modern-Ice";
     package = pkgs.bibata-cursors;
     size = 36;
@@ -66,6 +67,7 @@
       name = "Adwaita-dark";
       package = pkgs.gnome-themes-extra;
     };
+    gtk4.theme = config.gtk.theme;
   };
 
   dconf.settings = {
@@ -77,7 +79,7 @@
     };
   };
 
-  xdg.configFile."hypr/hyprland.conf".source = ../configs/hypr/hyprland.conf;
+  xdg.configFile."hypr/hyprland.lua".source = ../configs/hypr/hyprland.lua;
   xdg.configFile."ghostty/config".source = ../configs/ghostty/config;
   xdg.configFile."ghostty/gtk.css".source = ../configs/ghostty/gtk.css;
   xdg.configFile."wofi/config".source = ../configs/wofi/config;
